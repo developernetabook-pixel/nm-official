@@ -7,15 +7,13 @@ export const brand = {
   tagline: "A desk for public life.",
 } as const;
 
-/** Set NEXT_PUBLIC_SITE_URL to the public origin once the domain is live. */
+const publicOrigin = "https://netamanch.com";
+
+/** Public origin used for the sitemap, canonical URL, and share cards. */
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) return configured.replace(/\/$/, "");
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return "http://localhost:3000";
+  return publicOrigin;
 }
 
 export function siteJsonLd(origin: string) {
