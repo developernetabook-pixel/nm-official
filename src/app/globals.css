@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf7fe;
+  --foreground: #140e1c;
+  --brand: #6b2d91;
+  --gold: #d4a017;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-jakarta), sans-serif;
+}
+
+html {
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), sans-serif;
+}
