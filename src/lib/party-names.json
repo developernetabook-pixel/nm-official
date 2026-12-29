@@ -1,0 +1,578 @@
+[
+  {
+    "name": "Bharatiya Janata Party",
+    "short": "BJP"
+  },
+  {
+    "name": "Indian National Congress",
+    "short": "INC"
+  },
+  {
+    "name": "Aam Aadmi Party",
+    "short": "AAP"
+  },
+  {
+    "name": "Bahujan Samaj Party",
+    "short": "BSP"
+  },
+  {
+    "name": "Communist Party of India (Marxist)",
+    "short": "CPI(M)"
+  },
+  {
+    "name": "National People\\",
+    "short": "NPP"
+  },
+  {
+    "name": "All India Trinamool Congress",
+    "short": "AITC"
+  },
+  {
+    "name": "Samajwadi Party",
+    "short": "SP"
+  },
+  {
+    "name": "Rashtriya Janata Dal",
+    "short": "RJD"
+  },
+  {
+    "name": "Janata Dal (United)",
+    "short": "JD(U)"
+  },
+  {
+    "name": "Janata Dal (Secular)",
+    "short": "JD(S)"
+  },
+  {
+    "name": "Biju Janata Dal",
+    "short": "BJD"
+  },
+  {
+    "name": "Dravida Munnetra Kazhagam",
+    "short": "DMK"
+  },
+  {
+    "name": "All India Anna Dravida Munnetra Kazhagam",
+    "short": "AIADMK"
+  },
+  {
+    "name": "Telugu Desam Party",
+    "short": "TDP"
+  },
+  {
+    "name": "Yuvajana Sramika Rythu Congress Party",
+    "short": "YSRCP"
+  },
+  {
+    "name": "Jana Sena Party",
+    "short": "JSP"
+  },
+  {
+    "name": "Bharat Rashtra Samithi",
+    "short": "BRS"
+  },
+  {
+    "name": "Shiv Sena",
+    "short": "SHS"
+  },
+  {
+    "name": "Shiv Sena (Uddhav Balasaheb Thackeray)",
+    "short": "SS(UBT)"
+  },
+  {
+    "name": "Nationalist Congress Party",
+    "short": "NCP"
+  },
+  {
+    "name": "Nationalist Congress Party (Sharadchandra Pawar)",
+    "short": "NCP(SP)"
+  },
+  {
+    "name": "Jharkhand Mukti Morcha",
+    "short": "JMM"
+  },
+  {
+    "name": "Shiromani Akali Dal",
+    "short": "SAD"
+  },
+  {
+    "name": "Communist Party of India",
+    "short": "CPI"
+  },
+  {
+    "name": "Communist Party of India (Marxist-Leninist) Liberation",
+    "short": "CPI(ML)"
+  },
+  {
+    "name": "Indian Union Muslim League",
+    "short": "IUML"
+  },
+  {
+    "name": "Jammu and Kashmir National Conference",
+    "short": "JKNC"
+  },
+  {
+    "name": "Jammu and Kashmir Peoples Democratic Party",
+    "short": "JKPDP"
+  },
+  {
+    "name": "Mizo National Front",
+    "short": "MNF"
+  },
+  {
+    "name": "Zoram People\\",
+    "short": "ZPM"
+  },
+  {
+    "name": "Sikkim Democratic Front",
+    "short": "SDF"
+  },
+  {
+    "name": "Sikkim Krantikari Morcha",
+    "short": "SKM"
+  },
+  {
+    "name": "Naga People\\",
+    "short": "NPF"
+  },
+  {
+    "name": "Nationalist Democratic Progressive Party",
+    "short": "NDPP"
+  },
+  {
+    "name": "Pattali Makkal Katchi",
+    "short": "PMK"
+  },
+  {
+    "name": "Desiya Murpokku Dravida Kazhagam",
+    "short": "DMDK"
+  },
+  {
+    "name": "Marumalarchi Dravida Munnetra Kazhagam",
+    "short": "MDMK"
+  },
+  {
+    "name": "Viduthalai Chiruthaigal Katchi",
+    "short": "VCK"
+  },
+  {
+    "name": "Naam Tamilar Katchi",
+    "short": "NTK"
+  },
+  {
+    "name": "All India Majlis-e-Ittehadul Muslimeen",
+    "short": "AIMIM"
+  },
+  {
+    "name": "Maharashtra Navnirman Sena",
+    "short": "MNS"
+  },
+  {
+    "name": "Rashtriya Lok Dal",
+    "short": "RLD"
+  },
+  {
+    "name": "Indian National Lok Dal",
+    "short": "INLD"
+  },
+  {
+    "name": "Jannayak Janta Party",
+    "short": "JJP"
+  },
+  {
+    "name": "Lok Janshakti Party (Ram Vilas)",
+    "short": "LJP(RV)"
+  },
+  {
+    "name": "All India United Democratic Front",
+    "short": "AIUDF"
+  },
+  {
+    "name": "Asom Gana Parishad",
+    "short": "AGP"
+  },
+  {
+    "name": "Bodoland People\\",
+    "short": "BPF"
+  },
+  {
+    "name": "All India N.R. Congress",
+    "short": "AINRC"
+  },
+  {
+    "name": "All India Forward Bloc",
+    "short": "AIFB"
+  },
+  {
+    "name": "Revolutionary Socialist Party",
+    "short": "RSP"
+  },
+  {
+    "name": "Kerala Congress (M)",
+    "short": "KC(M)"
+  },
+  {
+    "name": "Apna Dal (Soneylal)",
+    "short": "AD(S)"
+  },
+  {
+    "name": "Suheldev Bharatiya Samaj Party",
+    "short": "SBSP"
+  },
+  {
+    "name": "Azad Samaj Party (Kanshi Ram)",
+    "short": "ASP"
+  },
+  {
+    "name": "All Jharkhand Students Union",
+    "short": "AJSU"
+  },
+  {
+    "name": "Goa Forward Party",
+    "short": "GFP"
+  },
+  {
+    "name": "Maharashtrawadi Gomantak Party",
+    "short": "MGP"
+  },
+  {
+    "name": "Revolutionary Goans Party",
+    "short": "RGP"
+  },
+  {
+    "name": "Tipra Motha Party",
+    "short": "TMP"
+  },
+  {
+    "name": "Bharat Adivasi Party",
+    "short": "BAP"
+  },
+  {
+    "name": "United Democratic Party",
+    "short": "UDP"
+  },
+  {
+    "name": "Voice of the People Party",
+    "short": "VPP"
+  },
+  {
+    "name": "United People\\",
+    "short": "UPPL"
+  },
+  {
+    "name": "People\\",
+    "short": "PPA"
+  },
+  {
+    "name": "Hill State People\\",
+    "short": "HSPDP"
+  },
+  {
+    "name": "Republican Party of India (Athawale)",
+    "short": "RPI(A)"
+  },
+  {
+    "name": "Vanchit Bahujan Aghadi",
+    "short": "VBA"
+  },
+  {
+    "name": "Bharipa Bahujan Mahasangh",
+    "short": "BBM"
+  },
+  {
+    "name": "Amma Makkal Munnettra Kazagam",
+    "short": "AMMK"
+  },
+  {
+    "name": "Hindustani Awam Morcha (Secular)",
+    "short": "HAM(S)"
+  },
+  {
+    "name": "Vikassheel Insaan Party",
+    "short": "VIP"
+  },
+  {
+    "name": "Nishad Party",
+    "short": "NISHAD"
+  },
+  {
+    "name": "Rashtriya Lok Morcha",
+    "short": "RLM"
+  },
+  {
+    "name": "Rashtriya Lok Janata Dal",
+    "short": "RLJD"
+  },
+  {
+    "name": "Lok Janshakti Party",
+    "short": "LJP"
+  },
+  {
+    "name": "Jammu and Kashmir Apni Party",
+    "short": "JKAP"
+  },
+  {
+    "name": "Jammu and Kashmir Peoples Conference",
+    "short": "JKPC"
+  },
+  {
+    "name": "Indigenous People\\",
+    "short": "IPFT"
+  },
+  {
+    "name": "Gorkha Janmukti Morcha",
+    "short": "GJM"
+  },
+  {
+    "name": "Gorkha National Liberation Front",
+    "short": "GNLF"
+  },
+  {
+    "name": "Indian Secular Front",
+    "short": "ISF"
+  },
+  {
+    "name": "Social Democratic Party of India",
+    "short": "SDPI"
+  },
+  {
+    "name": "Welfare Party of India",
+    "short": "WPI"
+  },
+  {
+    "name": "Socialist Unity Centre of India (Communist)",
+    "short": "SUCI(C)"
+  },
+  {
+    "name": "Peasants and Workers Party of India",
+    "short": "PWP"
+  },
+  {
+    "name": "Swabhimani Paksha",
+    "short": "SWP"
+  },
+  {
+    "name": "Prahar Janshakti Party",
+    "short": "PJP"
+  },
+  {
+    "name": "Bahujan Vikas Aaghadi",
+    "short": "BVA"
+  },
+  {
+    "name": "Maharashtra Ekikaran Samiti",
+    "short": "MES"
+  },
+  {
+    "name": "Jan Surajya Shakti",
+    "short": "JSS"
+  },
+  {
+    "name": "Puthiya Tamilagam",
+    "short": "PT"
+  },
+  {
+    "name": "Kongunadu Makkal Desia Katchi",
+    "short": "KMDK"
+  },
+  {
+    "name": "Manithaneya Makkal Katchi",
+    "short": "MMK"
+  },
+  {
+    "name": "Tamil Maanila Congress (Moopanar)",
+    "short": "TMC(M)"
+  },
+  {
+    "name": "Indhiya Jananayaga Katchi",
+    "short": "IJK"
+  },
+  {
+    "name": "Lok Satta Party",
+    "short": "LSP"
+  },
+  {
+    "name": "Janta Congress Chhattisgarh",
+    "short": "JCC"
+  },
+  {
+    "name": "Gondwana Ganatantra Party",
+    "short": "GGP"
+  },
+  {
+    "name": "Samata Party",
+    "short": "SAP"
+  },
+  {
+    "name": "Rashtriya Lok Samta Party",
+    "short": "RLSP"
+  },
+  {
+    "name": "Jan Adhikar Party Loktantrik",
+    "short": "JAP"
+  },
+  {
+    "name": "Peace Party",
+    "short": "PEACE"
+  },
+  {
+    "name": "Shiromani Akali Dal (Amritsar)",
+    "short": "SAD(A)"
+  },
+  {
+    "name": "Apna Dal (Kamerawadi)",
+    "short": "AD(K)"
+  },
+  {
+    "name": "Swaraj India",
+    "short": "SWARAJ"
+  },
+  {
+    "name": "Bharatiya Tribal Party",
+    "short": "BTP"
+  },
+  {
+    "name": "People\\",
+    "short": "PDF"
+  },
+  {
+    "name": "Jharkhand Party",
+    "short": "JHP"
+  },
+  {
+    "name": "Majlis Bachao Tehreek",
+    "short": "MBT"
+  },
+  {
+    "name": "Janathipathiya Samrakshana Samithy",
+    "short": "JSS-K"
+  },
+  {
+    "name": "Kerala Congress (Jacob)",
+    "short": "KC(J)"
+  },
+  {
+    "name": "Communist Marxist Party",
+    "short": "CMP"
+  },
+  {
+    "name": "Indian National League",
+    "short": "INL"
+  },
+  {
+    "name": "Nationalist People\\",
+    "short": "NPF-M"
+  },
+  {
+    "name": "Manipur People\\",
+    "short": "MPP"
+  },
+  {
+    "name": "Indigenous Nationalist Party of Twipra",
+    "short": "INPT"
+  },
+  {
+    "name": "Hamro Party",
+    "short": "HAMRO"
+  },
+  {
+    "name": "Bharatiya Gorkha Prajatantrik Morcha",
+    "short": "BGPM"
+  },
+  {
+    "name": "Jansatta Dal Loktantrik",
+    "short": "JDL"
+  },
+  {
+    "name": "Rashtriya Shoshit Samaj Party",
+    "short": "RSSP"
+  },
+  {
+    "name": "Bahujan Mukti Party",
+    "short": "BMP"
+  },
+  {
+    "name": "Republican Sena",
+    "short": "RSENA"
+  },
+  {
+    "name": "All India Samathuva Makkal Katchi",
+    "short": "AISMK"
+  },
+  {
+    "name": "Desiya Makkal Sakthi Katchi",
+    "short": "DMSK"
+  },
+  {
+    "name": "Pragatisheel Samajwadi Party",
+    "short": "PSP"
+  },
+  {
+    "name": "Odisha Jan Morcha",
+    "short": "OJM"
+  },
+  {
+    "name": "Telangana Jana Samithi",
+    "short": "TJS"
+  },
+  {
+    "name": "YSR Telangana Party",
+    "short": "YSRTP"
+  },
+  {
+    "name": "Praja Rajyam Party",
+    "short": "PRP"
+  },
+  {
+    "name": "Goa Suraksha Manch",
+    "short": "GSM"
+  },
+  {
+    "name": "Sikkim National People\\",
+    "short": "SNPP"
+  },
+  {
+    "name": "Garo National Council",
+    "short": "GNC"
+  },
+  {
+    "name": "Khun Hynniewtrep National Awakening Movement",
+    "short": "KHNAM"
+  },
+  {
+    "name": "Communist Party of Revolutionary Marxists",
+    "short": "CPRM"
+  },
+  {
+    "name": "Rashtriya Ulama Council",
+    "short": "RUC"
+  },
+  {
+    "name": "Ittehad-e-Millat Council",
+    "short": "IEMC"
+  },
+  {
+    "name": "Quami Ekta Dal",
+    "short": "QED"
+  },
+  {
+    "name": "Samajwadi Janata Party",
+    "short": "SJP"
+  },
+  {
+    "name": "Loktantrik Janta Dal",
+    "short": "LJD"
+  },
+  {
+    "name": "Rashtriya Samaj Paksha",
+    "short": "RSPS"
+  },
+  {
+    "name": "Jan Suraaj Party",
+    "short": "JAN SURAAJ"
+  },
+  {
+    "name": "Tamilaga Vettri Kazhagam",
+    "short": "TVK"
+  }
+]
