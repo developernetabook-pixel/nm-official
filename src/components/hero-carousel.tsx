@@ -63,14 +63,14 @@ export function HeroCarousel() {
         </div>
 
         <div className="flex min-h-0 flex-col bg-white px-5 pt-8 pb-5 sm:px-8 md:min-h-[84dvh] md:px-8 md:pt-11 md:pb-6">
-          <div className="flex w-full flex-col items-stretch gap-5">
+          <div className="flex w-full flex-col items-stretch gap-7">
             <div className="w-full text-left">
               <h1 className="text-[1.45rem] font-semibold leading-[1.28] tracking-tight text-[#142033] sm:text-[1.65rem] md:text-[1.9rem] lg:text-[2.1rem]">
                 {view.lines[0]}
                 {audience === "users" ? <br /> : " "}
                 <span className="font-medium text-[#5b6b7c]">{view.accent}</span>
               </h1>
-              <p className="mt-2 text-xs leading-4 text-[#3d4c5c] md:text-[0.8rem] md:leading-5">
+              <p className="mt-3 text-xs leading-4 text-[#3d4c5c] md:text-[0.8rem] md:leading-5">
                 {view.body}
               </p>
             </div>
@@ -81,7 +81,7 @@ export function HeroCarousel() {
             />
 
             {audience === "users" ? (
-              <div className="mt-4 flex w-full flex-col gap-2">
+              <div className="mt-3 flex w-full flex-col gap-2.5">
                 <Link
                   href="/login?as=politician"
                   className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[#8b97a6] bg-transparent px-4 text-[13px] font-semibold whitespace-nowrap text-[#5b6b7c] transition-colors hover:bg-[#f4f6f8]"
