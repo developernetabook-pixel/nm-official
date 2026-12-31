@@ -2,23 +2,29 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
-import { useCarouselNav } from "@/components/carousel-nav-context";
+import { useEffect, useRef, useState } from "react";
+import { useCarouselNav, type CarouselCategory } from "@/components/carousel-nav-context";
+import { RedirectIcon } from "@/components/hero-role-actions";
 import { ParticleText } from "@/components/particle-text";
 
-const navLinks = [
-  { href: "/users", label: "for Users", category: "users" },
-  { href: "/politicians", label: "for Politicians", category: "politicians" },
-  { href: "/parties", label: "for Political Parties", category: "parties" },
-] as const;
+const audienceOptions: { id: CarouselCategory; label: string }[] = [
+  { id: "users", label: "for users" },
+  { id: "politicians", label: "for politician" },
+  { id: "parties", label: "for political parties" },
+];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const { category } = useCarouselNav();
   const [scrolled, setScrolled] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const onHero = pathname === "/" && !scrolled;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [audienceOpen, setAudienceOpen] = useState(false);
+  const audienceRef = useRef<HTMLDivElement>(null);
+  const { category, setCategory } = useCarouselNav();
+  const audience = category ?? "users";
+  const audienceLabel =
+    audienceOptions.find((option) => option.id === audience)?.label ?? "for users";
+  const onHero = pathname === "/" && !scrolled && !menuOpen;
   const textClass = onHero ? "text-white" : "text-[#142033]";
 
   useEffect(() => {
@@ -28,14 +34,47 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  const onLogin = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    router.push("/login");
+  useEffect(() => {
+    setMenuOpen(false);
+    setAudienceOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!audienceOpen) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!audienceRef.current?.contains(event.target as Node)) {
+        setAudienceOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setAudienceOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointer);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [audienceOpen]);
+
+  const switchAudience = (next: CarouselCategory) => {
+    setCategory(next);
+    setAudienceOpen(false);
+    if (pathname !== "/") router.push("/");
   };
 
-  const fieldClass = onHero
-    ? "h-9 w-[9.5rem] rounded-full border border-white/35 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/60 focus:border-[#f0c14b]"
-    : "h-9 w-[9.5rem] rounded-full border border-[#d7dee8] bg-white px-3 text-sm text-[#142033] outline-none placeholder:text-[#8a97a6] focus:border-[#1f6feb]";
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   return (
     <header
@@ -45,125 +84,181 @@ export function SiteHeader() {
           : "border-b border-[#e4ebf3] bg-white/95 backdrop-blur-sm"
       }`}
     >
-      <div className="grid h-20 w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-8 xl:px-10">
-        <div className={`justify-self-start ${textClass}`}>
-          <Link href="/" aria-label="Neta Manch home" className={textClass}>
-            <ParticleText
-              text="netamanch"
-              align="left"
-              fontSize="1.85rem"
-              trigger="hover"
-              color={onHero ? "#ffffff" : "#142033"}
-              highlightColor={onHero ? "#f0c14b" : "#1f6feb"}
-              className="px-0.5 py-1"
-            />
-          </Link>
-        </div>
-
-        <nav aria-label="Primary" className="flex items-center justify-center gap-7">
-          {navLinks.map((link) => {
-            const activeOnHero = onHero && category === link.category;
-            const activeOnPage = pathname === link.href;
-            const active = activeOnHero || activeOnPage;
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-[15px] font-medium transition-colors ${
-                  active
-                    ? "text-[#f0c14b]"
-                    : onHero
-                      ? "text-white hover:text-[#f0c14b]"
-                      : "text-[#142033] hover:text-[#1f6feb]"
+      <div className="grid h-20 w-full grid-cols-[auto_1fr_auto] items-center gap-3 px-5 md:gap-4 md:px-8 xl:px-10">
+        <div ref={audienceRef} className={`relative justify-self-start ${textClass}`}>
+          <div className="flex items-center gap-1">
+            <Link href="/" aria-label="Neta Manch home" className={textClass}>
+              <ParticleText
+                text="netamanch"
+                align="left"
+                fontSize="1.85rem"
+                trigger="hover"
+                color={onHero ? "#ffffff" : "#142033"}
+                highlightColor={onHero ? "#f0c14b" : "#1f6feb"}
+                className="px-0.5"
+              />
+            </Link>
+            {audience === "users" ? (
+              <button
+                type="button"
+                className={`inline-flex h-6 w-6 items-center justify-center ${
+                  onHero ? "text-white/90 hover:text-white" : "text-[#5b6b7c] hover:text-[#142033]"
                 }`}
+                aria-haspopup="listbox"
+                aria-expanded={audienceOpen}
+                aria-label="Switch audience"
+                onClick={() => setAudienceOpen((current) => !current)}
               >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <form
-          onSubmit={onLogin}
-          className="flex items-center justify-end gap-2"
-          aria-label="Login"
-        >
-          <label className="sr-only" htmlFor="nav-login-email">
-            Email
-          </label>
-          <input
-            id="nav-login-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            placeholder="Email"
-            className={fieldClass}
-          />
-          <div className="group relative">
-            <label className="sr-only" htmlFor="nav-login-password">
-              Password
-            </label>
-            <input
-              id="nav-login-password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              required
-              placeholder="Password"
-              className={`${fieldClass} pr-9`}
-            />
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className={`h-3.5 w-3.5 transition-transform ${audienceOpen ? "rotate-180" : ""}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+            ) : null}
+          </div>
+          {audience !== "users" ? (
             <button
               type="button"
-              aria-label={showPassword ? "Hide password" : "View password"}
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => setShowPassword((current) => !current)}
-              className={`absolute top-1/2 right-2.5 -translate-y-1/2 opacity-0 pointer-events-none group-focus-within:pointer-events-auto group-focus-within:opacity-100 ${
-                onHero ? "text-white/80 hover:text-white" : "text-[#5b6b7c] hover:text-[#142033]"
+              className={`inline-flex items-center gap-0.5 px-0.5 text-[11px] font-semibold tracking-wide ${
+                onHero ? "text-white/90 hover:text-white" : "text-[#5b6b7c] hover:text-[#142033]"
               }`}
+              aria-haspopup="listbox"
+              aria-expanded={audienceOpen}
+              aria-label="Switch audience"
+              onClick={() => setAudienceOpen((current) => !current)}
             >
-              {showPassword ? (
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 3l18 18" />
-                  <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-                  <path d="M9.9 5.1A10.5 10.5 0 0 1 12 5c5 0 9.3 3.1 11 7.5a12.3 12.3 0 0 1-4.2 5.1" />
-                  <path d="M6.1 6.1A12.4 12.4 0 0 0 1 12.5C2.7 16.9 7 20 12 20c1.5 0 2.9-.3 4.2-.8" />
-                </svg>
-              ) : (
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M1 12.5C2.7 8.1 7 5 12 5s9.3 3.1 11 7.5C21.3 16.9 17 20 12 20S2.7 16.9 1 12.5z" />
-                  <circle cx="12" cy="12.5" r="3" />
-                </svg>
-              )}
+              {audienceLabel}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className={`h-3 w-3 transition-transform ${audienceOpen ? "rotate-180" : ""}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
             </button>
-          </div>
+          ) : null}
+          {audienceOpen ? (
+            <div
+              role="listbox"
+              aria-label="Audience"
+              className="absolute top-full left-0 z-30 mt-1 w-max overflow-hidden rounded-lg border border-[#e4ebf3] bg-white py-0.5 shadow-[0_12px_30px_rgba(20,32,51,0.12)]"
+            >
+              {audienceOptions.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="option"
+                  aria-selected={option.id === audience}
+                  className={`flex w-full items-center px-2.5 py-1.5 text-left text-[13px] ${
+                    option.id === audience
+                      ? "bg-[#f4f7fb] font-semibold text-[#142033]"
+                      : "text-[#3d4c5c] hover:bg-[#f7f9fc]"
+                  }`}
+                  onClick={() => switchAudience(option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {pathname === "/" ? (
+          <div />
+        ) : (
+          <nav aria-label="Primary" className="hidden items-center justify-center gap-2 md:flex">
+            <Link
+              href="/login?as=politician"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#8b97a6] bg-transparent px-3 text-[12px] font-semibold whitespace-nowrap text-[#5b6b7c] transition-colors hover:bg-[#f4f6f8] lg:px-4 lg:text-[13px]"
+            >
+              Login / Register as Politician
+              <RedirectIcon className="h-3 w-3" />
+            </Link>
+            <Link
+              href="/login?as=party"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#8b97a6] bg-transparent px-3 text-[12px] font-semibold whitespace-nowrap text-[#5b6b7c] transition-colors hover:bg-[#f4f6f8] lg:px-4 lg:text-[13px]"
+            >
+              Login / Register your political party
+              <RedirectIcon className="h-3 w-3" />
+            </Link>
+          </nav>
+        )}
+
+        <div className="flex items-center justify-end">
           <button
-            type="submit"
-            className="inline-flex h-9 items-center justify-center rounded-full bg-[#1f6feb] px-4 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(31,111,235,0.22)] transition-colors hover:bg-[#185dcc]"
+            type="button"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden ${
+              onHero ? "text-white" : "text-[#142033]"
+            }`}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((current) => !current)}
           >
-            Login
+            {menuOpen ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M6 6l12 12" />
+                <path d="M18 6L6 18" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </svg>
+            )}
           </button>
-        </form>
+        </div>
       </div>
+
+      {menuOpen ? (
+        <div
+          id="mobile-menu"
+          className="border-t border-[#e4ebf3] bg-white px-5 py-5 md:hidden"
+        >
+          <nav aria-label="Mobile" className="flex flex-col gap-3">
+            <Link
+              href="/login?as=politician"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#8b97a6] bg-transparent px-5 text-sm font-semibold text-[#5b6b7c]"
+            >
+              Login / Register as Politician
+              <RedirectIcon />
+            </Link>
+            <Link
+              href="/login?as=party"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#8b97a6] bg-transparent px-5 text-sm font-semibold text-[#5b6b7c]"
+            >
+              Login / Register your political party
+              <RedirectIcon />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex h-12 w-full items-center justify-center rounded-full border border-[#d7dee8] px-5 text-sm font-semibold text-[#142033]"
+            >
+              Login
+            </Link>
+            <Link
+              href="/signup"
+              className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#142033] px-5 text-sm font-semibold text-white"
+            >
+              Signup
+            </Link>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

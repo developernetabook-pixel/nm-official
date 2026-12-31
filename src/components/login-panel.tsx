@@ -23,9 +23,9 @@ const doors: { id: Door; title: string; blurb: string }[] = [
   },
 ];
 
-export function LoginPanel() {
+export function LoginPanel({ initialDoor = "user" }: { initialDoor?: Door }) {
   const router = useRouter();
-  const [door, setDoor] = useState<Door>("user");
+  const [door, setDoor] = useState<Door>(initialDoor);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -127,7 +127,9 @@ export function LoginPanel() {
             />
             Remember me
           </label>
-          <span className="font-semibold text-[#1f6feb]">Forgot password</span>
+          <Link href="/forgot-password" className="font-semibold text-[#1f6feb]">
+            Forgot password
+          </Link>
         </div>
         {error ? <p className="mt-3 text-sm text-[#c2410c]">{error}</p> : null}
         <button
@@ -145,6 +147,13 @@ export function LoginPanel() {
               New politician?{" "}
               <Link href="/politicians/register" className="font-semibold text-[#1f6feb]">
                 Create a public profile
+              </Link>
+            </>
+          ) : door === "party" ? (
+            <>
+              New political party?{" "}
+              <Link href="/parties" className="font-semibold text-[#1f6feb]">
+                Register your political party
               </Link>
             </>
           ) : (

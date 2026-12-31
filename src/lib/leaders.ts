@@ -1,3 +1,13 @@
+export type LeaderPost = {
+  id: string;
+  text: string;
+  time: string;
+  likes: number;
+  comments: number;
+  shares: number;
+  location: string;
+};
+
 export type Leader = {
   slug: string;
   name: string;
@@ -15,6 +25,7 @@ export type Leader = {
   bio: string;
   update: string;
   manifesto: string;
+  feed: LeaderPost[];
 };
 
 export const leaders: Leader[] = [
@@ -35,6 +46,26 @@ export const leaders: Leader[] = [
     bio: "Public updates on roads, water, and ward work in New Delhi.",
     update: "Community centre road repairs are underway.",
     manifesto: "Finish the community centre road, restore street lights, and publish every ward work update.",
+    feed: [
+      {
+        id: "aarav-1",
+        text: "Community centre road repairs are underway. Ward 14 residents can follow this work and ask for the next update.",
+        time: "2h ago",
+        likes: 128,
+        comments: 24,
+        shares: 9,
+        location: "Ward 14, New Delhi",
+      },
+      {
+        id: "aarav-2",
+        text: "Street lights near the community centre will be inspected this week. Share the stretch if a light is still out.",
+        time: "1d ago",
+        likes: 86,
+        comments: 17,
+        shares: 4,
+        location: "Ward 14, New Delhi",
+      },
+    ],
   },
   {
     slug: "meera-kapoor",
@@ -53,6 +84,26 @@ export const leaders: Leader[] = [
     bio: "Ward water, school repairs, and a public record of assembly work.",
     update: "Ward water pipeline work starts this week.",
     manifesto: "Replace the Ward 8 pipeline, keep school repairs on a public timeline, and answer local questions every week.",
+    feed: [
+      {
+        id: "meera-1",
+        text: "Ward water pipeline work starts this week. I will post the street-wise schedule here.",
+        time: "5h ago",
+        likes: 214,
+        comments: 41,
+        shares: 18,
+        location: "Ward 8, Mumbai",
+      },
+      {
+        id: "meera-2",
+        text: "School repair work in Ward 8 is on a public timeline. The next classroom block opens after the pipeline stretch is closed.",
+        time: "2d ago",
+        likes: 163,
+        comments: 29,
+        shares: 11,
+        location: "Ward 8, Mumbai",
+      },
+    ],
   },
   {
     slug: "rohan-iyer",
@@ -71,6 +122,26 @@ export const leaders: Leader[] = [
     bio: "Street lighting, park work, and resident surveys for Ward 22.",
     update: "Street lighting survey is open for residents.",
     manifesto: "Light every dark stretch in Ward 22, keep parks usable, and let residents vote on the next local project.",
+    feed: [
+      {
+        id: "rohan-1",
+        text: "Street lighting survey is open for residents. Vote on the next dark stretch that should be lit first.",
+        time: "1d ago",
+        likes: 97,
+        comments: 33,
+        shares: 12,
+        location: "Ward 22, Bengaluru",
+      },
+      {
+        id: "rohan-2",
+        text: "Park work in Ward 22 continues this week. Share a photo if a path or light is still broken.",
+        time: "3d ago",
+        likes: 74,
+        comments: 15,
+        shares: 6,
+        location: "Ward 22, Bengaluru",
+      },
+    ],
   },
 ];
 

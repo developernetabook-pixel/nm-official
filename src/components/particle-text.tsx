@@ -22,6 +22,7 @@ type ParticleTextProps = {
   fontSize?: string;
   interactive?: boolean;
   trigger?: "mount" | "hover";
+  weightClass?: string;
 };
 
 const SPRING = 0.12;
@@ -81,8 +82,9 @@ export function ParticleText({
   fontSize = "clamp(3.4rem, 14vw, 7.5rem)",
   interactive = true,
   trigger = "mount",
+  weightClass = "font-extrabold",
 }: ParticleTextProps) {
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(trigger === "mount");
@@ -299,10 +301,10 @@ export function ParticleText({
   const hideWholeText = showParticles && trigger === "mount";
 
   return (
-    <div
+    <span
       ref={wrapRef}
-      className={`relative font-extrabold tracking-tight text-inherit ${className}`}
-      style={{ fontSize, lineHeight: 1 }}
+      className={`relative block tracking-tight text-inherit ${weightClass} ${className}`}
+      style={{ fontSize, lineHeight: 1, color }}
     >
       <span
         ref={textRef}
@@ -319,6 +321,6 @@ export function ParticleText({
           showParticles ? "opacity-100" : "opacity-0"
         }`}
       />
-    </div>
+    </span>
   );
 }

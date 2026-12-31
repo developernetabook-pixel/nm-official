@@ -33,7 +33,7 @@ export default async function PoliticianProfilePage({
 
   return (
     <>
-      <main className="flex-1 bg-[#f7f9fc] px-6 pt-28 pb-16">
+      <main className="flex-1 bg-[#f3f5f8] pt-20">
         <PublicProfile leader={leader} />
       </main>
       <SiteFooter />

@@ -369,34 +369,6 @@ body {
   }
 }
 
-.users-phone-float {
-  animation: users-phone-float 7.5s ease-in-out infinite;
-}
-
-.users-result-bar {
-  transform-origin: left center;
-  animation: users-bar-fill 1.4s ease 0.25s both;
-}
-
-@keyframes users-phone-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes users-bar-fill {
-  from {
-    transform: scaleX(0.18);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ink-reveal,
   .ink-reveal::before {
@@ -405,9 +377,7 @@ body {
     mask-image: none;
   }
 
-  .hero-float-chip,
-  .users-phone-float,
-  .users-result-bar {
+  .hero-float-chip {
     animation: none;
   }
 
