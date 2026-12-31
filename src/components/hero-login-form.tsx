@@ -135,7 +135,7 @@ export function HeroLoginForm({ door = "user" }: { door?: Door }) {
       {error ? <p className="mt-2 text-xs text-[#c2410c]">{error}</p> : null}
       <button
         type="submit"
-        className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#1f6feb] text-sm font-semibold text-white shadow-[0_8px_20px_rgba(31,111,235,0.22)] transition-colors hover:bg-[#185dcc]"
+        className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#1f6feb] text-sm font-semibold text-white transition-colors hover:bg-[#185dcc]"
       >
         Login
       </button>
