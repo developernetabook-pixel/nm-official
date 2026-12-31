@@ -65,7 +65,7 @@ export function HeroCarousel() {
         <div className="flex min-h-0 flex-col bg-white px-5 pt-8 pb-5 sm:px-8 md:min-h-[84dvh] md:px-8 md:pt-11 md:pb-6">
           <div className="flex w-full flex-col items-stretch gap-5">
             <div className="w-full text-left">
-              <h1 className="text-[1.15rem] font-semibold leading-[1.15] tracking-tight text-[#142033] sm:text-[1.65rem] md:text-[1.9rem] lg:text-[2.1rem]">
+              <h1 className="text-[1.45rem] font-semibold leading-[1.28] tracking-tight text-[#142033] sm:text-[1.65rem] md:text-[1.9rem] lg:text-[2.1rem]">
                 {view.lines[0]}
                 {audience === "users" ? <br /> : " "}
                 <span className="font-medium text-[#5b6b7c]">{view.accent}</span>

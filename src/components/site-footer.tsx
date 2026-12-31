@@ -12,7 +12,7 @@ const links = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#e4ebf3] bg-white">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-8 py-10 md:flex-row md:items-center md:justify-between xl:px-10">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-8 pt-16 pb-10 md:flex-row md:items-center md:justify-between md:py-10 xl:px-10">
         <div>
           <p className="text-lg font-semibold text-[#142033]">netamanch</p>
           <p className="mt-1 text-sm text-[#5b6b7c]">
